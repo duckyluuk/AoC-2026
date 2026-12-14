@@ -1,0 +1,58 @@
+listen to instruction
+while instruction
+    cut instruction with " "
+    loc = roll instruction
+    roll instruction
+    instructions at loc = instruction
+    listen to instruction
+
+resolve takes location, diff, loc2, pos1
+    instruction = instructions at location
+    if instruction at 0 = "at"
+        pos = instruction at 1
+        give pos
+    
+    else if instruction at 1 = "from"
+        diff = instruction at 0
+        difloc = instruction at 2
+        difpos = resolve taking difloc, 0, 0, 0
+        cut difpos with ","
+        x = difpos at 0
+        y = difpos at 1
+        cast x with 10
+        cast y with 10
+        cut diff with ","
+        dx = diff at 0
+        dy = diff at 1
+        cast dx with 10
+        cast dy with 10
+        x = x + dx
+        y = y + dy
+        give x + "," + y
+    
+    else if instruction at 0 = "between"
+        loc1 = instruction at 1
+        loc2 = instruction at 3
+        pos1 = resolve taking loc1, 0, 0, 0
+        pos2 = resolve taking loc2, 0, 0, 0
+        cut pos1 with ","
+        x1 = pos1 at 0
+        y1 = pos1 at 1
+        cast x1 with 10
+        cast y1 with 10
+        cut pos2 with ","
+        x2 = pos2 at 0
+        y2 = pos2 at 1
+        cast x2 with 10
+        cast y2 with 10
+        nx = x1 + x2
+        ny = y1 + y2
+        give nx / 2 + "," + ny / 2
+
+    else
+        say instruction
+        say "NOT FOUND"
+    
+
+
+say resolve taking "SHOVEL", 0, 0, 0

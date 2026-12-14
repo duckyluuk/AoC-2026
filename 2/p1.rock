@@ -1,0 +1,13 @@
+path = "roygbv" * 9999
+listen to steps
+position = 0
+step = roll steps
+while step
+position = position + 1
+until path at position = step
+position = position + 1
+
+step = roll steps
+
+say position
+

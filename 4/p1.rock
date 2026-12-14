@@ -1,0 +1,30 @@
+total = 0
+listen to line
+while line
+    len = line
+    cut len
+    len = len * 1
+    for step in len
+        step = step + 1
+        for char and idx in line
+            if char != "?"
+                while idx < len
+                    idx = idx + step
+                    if line at idx != char and line at idx != "?"
+                        idx = idx - step
+                        break
+                    
+                
+                if idx + step < len
+                    break
+
+            
+
+        if idx + step >= len
+            total = total + step
+            break
+    
+
+    listen to line
+
+say total

@@ -1,0 +1,39 @@
+rock points
+listen to line
+y=0
+factor = 150
+while line
+    for char and x in line
+        if char = "#"
+            point = y * factor + x
+            points at point + "" = point
+
+
+    listen to line
+    y=y+1
+
+total = 0
+for s1 and p1 of points
+    y1 = p1 / factor
+    turn down y1
+    x1 = p1 - y1 * factor
+    for s2 and p2 of points
+        y2 = p2 / factor
+        turn down y2
+        x2 = p2 - y2 * factor
+        if y2 >= y1 and x2 > x1
+            dy = y2 - y1
+            dx = x2 - x1
+            y3 = y1 + dx
+            x3 = x1 - dy
+            p3 = y3 * factor + x3
+            y4 = y2 + dx
+            x4 = x2 - dy
+            p4 = y4 * factor + x4
+            if points at p3 + "" and points at p4 + ""
+                total = total + 1
+
+
+
+
+say total

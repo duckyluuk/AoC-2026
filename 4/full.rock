@@ -1,0 +1,35 @@
+find takes code
+    len = code
+    cut len
+    len = len / 1
+    for step in len
+        step = step + 1
+        for char and idx in code
+            if char != "?"
+                while idx < len
+                    idx = idx + step
+                    if code at idx != char and code at idx != "?"
+                        idx = idx - step
+                        break
+                    
+                
+                if idx + step < len
+                    break
+
+            
+
+        if idx + step >= len
+            give step
+    
+
+
+total = 0
+full = ""
+listen to line
+while line
+    full = full + line
+    total = total + find taking line
+    listen to line
+
+say total
+say find taking full

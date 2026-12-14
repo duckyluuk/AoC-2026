@@ -1,0 +1,80 @@
+rock grid
+size = 142
+rock grid "#" * size
+for n in size - 2
+    listen to line
+    rock grid "#" + line + "#"
+
+rock grid "#" * size
+basepossible = "F7LJ-|"
+options takes x, y
+    line = grid at y
+    upline = grid at y - 1
+    downline = grid at y + 1
+    lft = line at x - 1
+    rgt = line at x + 1
+    abv = upline at x
+    blw = downline at x
+    possible = "F7LJ-|"
+    cut possible
+    rmv = ""
+    if "F7|" / abv (connect up)
+        rmv = rmv + "F7-"
+    
+    else if "#LJ-" / abv (no connect up)
+        rmv = rmv + "LJ|"
+    
+    if "LJ|" / blw (connect down)
+        rmv = rmv + "LJ-"
+    
+    else if "#F7-" / blw (no connect down)
+        rmv = rmv + "F7|"
+
+    if "-FL" / lft (connect left)
+        rmv = rmv + "FL|"
+
+    else if "#7J|" / lft (no connect left)
+        rmv = rmv + "7J-"
+    
+    if "7J-" / rgt (connect right)
+        rmv = rmv + "7J|"
+
+    else if "#FL|" / rgt (no connect right)
+        rmv = rmv + "FL-"
+    
+    cut rmv
+    give possible - rmv
+
+y = 0
+while y < size - 1
+    x = 0
+    y = y + 1
+    while x < size - 1
+        x = x + 1
+        line = grid at y
+        char = line at x
+        if char = "."
+            possible = options taking x, y
+            if possible / 1 = 1 (only one option)
+                line at x = possible at 0
+                grid at y = line
+                y = y - 1
+                x = x - 1
+
+
+
+
+for line in grid
+    say line
+
+total = 0
+for line and y in grid
+    for char and x in line
+        s = "J" * 13 + "L" * 11 + "7" * 7 + "F" * 5 + "-" * 3 + "|" * 2
+        score = s / char
+        x = x - 1
+        pos = x * 1000 + y
+        total = total + score * pos
+
+
+say total

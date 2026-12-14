@@ -1,0 +1,72 @@
+for b in 8
+    for c in 8
+        for d in 8
+            oct = "" + b + c + d
+            dec = oct
+            cast oct with 10
+            cast dec with 8
+            octal at dec = oct
+
+
+
+
+listen to instructions
+cut instructions
+instructions = instructions - "[" - "]"
+join instructions
+cut instructions with " "
+
+visited at 0 = 1
+rock states 0
+
+for n in 3
+    newstates = ""
+    cut newstates
+    for state in states
+        for instruction in instructions
+            if instruction = "bksp"
+                new = state / 10
+                turn down new
+            
+            else if instruction = "oct"
+                new = octal at state
+
+            else if instruction at 0 = "*"
+                dif = instruction at 1
+                cast dif with 10
+                new = state * dif
+            
+            else if instruction at 0 = "/"
+                dif = instruction at 1
+                cast dif with 10
+                new = state / dif
+                turn down new
+
+            else if instruction / "->"
+                parts = instruction
+                cut parts with "->"
+                lft = parts at 0
+                rgt = parts at 1
+                new = state + ""
+                cut new with lft
+                join new with rgt
+                cast new with 10
+            
+            else
+                dif = instruction
+                cast dif with 10
+                new = state * 10 + dif
+            
+            rock newstates new
+            visited at new = 1
+    
+    
+    states = newstates
+
+total = 0
+for check and num in visited
+    if check
+        total = total + num
+
+
+say total

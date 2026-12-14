@@ -1,0 +1,145 @@
+listen to line
+rock points
+while line
+    cut line with "-"
+    lft = line at 0
+    rgt = line at 1
+    cut rgt with ","
+    for item in rgt
+        tmp = points at lft
+        rock tmp
+        tmp at item = 1
+        points at lft = tmp
+        tmp = points at item
+        rock tmp
+        tmp at lft = 1
+        points at item = tmp
+
+    listen to line
+
+for point and neighbours of points
+    neighcount = neighbours / ":"
+    if neighcount = 2
+        break
+
+
+while true
+    if not grid
+        rowstart = point
+    else 
+        prevneighs = points at rowstart
+        for item of prevneighs
+            compare = points at item
+            if compare / ":" < 4 and not visited at item
+                rowstart = item
+                break
+
+
+
+    visited at rowstart = 1
+    neighbours = points at rowstart
+    isEdge = neighbours / ":" = 2
+    prevrow = row
+    row = ""
+    cut row
+    prev = rowstart
+    rock row rowstart
+    idx = 0
+    while true
+        grow idx
+        neighbours = points at prev
+        for item of neighbours
+            if visited at item
+                continue
+
+            if not prevrow
+                itemneighs = points at item
+                if itemneighs / ":" < 4
+                    break
+
+
+            above = prevrow at idx
+            aboveneighs = points at above
+            if aboveneighs at item
+                break
+            
+        
+        rock row item
+        visited at item = 1
+        prev = item
+        itemneighs = points at item
+        neighcount = itemneighs / ":"
+        if neighcount = 2 and isEdge
+            break
+        
+        if neighcount = 3 and not isEdge
+            break
+
+
+    rock grid row
+    if grid > 1 and isEdge
+        break
+
+
+half = grid / 2
+turn down half
+midrow = grid at half
+midcol = midrow / 2
+turn down midcol
+mid = midrow at midcol
+say mid
+
+
+for row and idx in grid
+    for item and jdx in row
+        if item = "1"
+            row1 = idx
+            col1 = jdx
+        
+        if item = "2"
+            row2 = idx
+            col2 = jdx
+
+        if item = "3"
+            row3 = idx
+            col3 = jdx
+
+        if item = "2026"
+            row4 = idx
+            col4 = jdx
+
+
+
+dr2 = row2 - row1
+dc2 = col2 - col1
+dr3 = row3 - row1
+dc3 = col3 - col1
+dr4 = row4 - row1
+dc4 = col4 - col1
+for swap in 2
+    for sx in 2
+        sx = sx * 2 - 1
+        for sy in 2
+            sy = sy * 2 - 1
+            r2 = sx * dr2
+            c2 = sy * dc2
+            r3 = sx * dr3
+            c3 = sy * dc3
+            r4 = sx * dr4
+            c4 = sy * dc4
+            if swap
+                if r2 = 29 and c2 = -18 and r3 = 5 and c3 = 9
+                    lft = 47 + c4
+                    rgt = 30 + r4
+
+            else
+                if r2 = -18 and c2 = 29 and r3 = 9 and c3 = 5
+                    lft = 47 + r4
+                    rgt = 30 + c4
+
+
+
+
+
+
+say lft + "," + rgt

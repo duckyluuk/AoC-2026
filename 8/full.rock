@@ -1,0 +1,46 @@
+listen to x
+cut x with " "
+seed = pop x
+listen to x
+cut x with " "
+start = pop x
+cast start with 10
+listen to x
+cut x with " "
+passlength = pop x
+cast passlength with 10
+
+seedlen = seed
+cut seedlen
+seedlen = seedlen / 1
+
+upper = 100000000
+
+for x in 2
+    res = ""
+    for n in passlength
+        pos = start + n
+        while pos > seedlen
+            lo = 0
+            hi = upper
+            while lo <= hi
+                mid = lo + hi
+                mid = mid / 2
+                turn down mid
+                len = mid + 1
+                len = mid * len / 2 + seedlen
+                if pos <= len
+                    hi = mid - 1
+                else
+                    lo = mid + 1
+            
+
+            idx = lo
+            len = idx + 1
+            len = idx * len / 2 + seedlen
+            pos = len + idx - pos
+        
+        res = res + seed at pos - 1
+
+    say res
+    start = start + 100000000000000

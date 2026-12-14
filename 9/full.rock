@@ -1,0 +1,196 @@
+size = 140
+need = size * size
+rock dots
+
+for y in size
+    listen to line
+    for char and x in line
+        posn = x * 1000 + y + 1
+        cell = ""
+        cut cell
+        if char = "."
+            set = false
+            ops = "F7LJ-|"
+            cut ops
+            rmv = ""
+            if y = 0 rmv = rmv + "LJ|"
+            if y = size - 1 rmv = rmv + "F7|"
+            if x = 0 rmv = rmv + "7J-"
+            if x = size - 1 rmv = rmv + "FL-"
+            cut rmv
+            ops = ops - rmv
+            rock dots posn
+        
+        else
+            set = char
+            ops = ""
+            cut ops
+        
+        if char = "#"
+            need = need - 1
+
+        if char != "#" and not first
+            first = posn
+
+        cell at "set" = set
+        cell at "ops" = ops
+        grid at posn = cell
+        rock queue posn
+        queued at posn = true
+
+
+rock dirs -1, 1, -1000, 1000
+rock con "LJ|","F7|","7J-","FL-"
+rock rmvyes "LJ-","F7-","7J|","FL|"
+rock rmvno "F7|","LJ|","FL-","7J-"
+
+for shape in "F7LJ-|"
+    pair = ""
+    cut pair
+    for d in 4
+        conn = con at d
+        if conn / shape rock pair dirs at d
+
+    steps at shape = pair
+
+isloop takes start
+    cur = start
+    prev = null
+    count = 0
+    while true
+        cell = grid at cur
+        shape = cell at "set"
+        if not shape or shape = "#" give false
+        pair = steps at shape
+        nxt = cur + pair at 0
+        alt = cur + pair at 1
+        if prev != null and prev != nxt and prev != alt give false
+        if nxt = prev nxt = alt
+        count = count + 1
+        if nxt = start give count
+        prev = cur
+        cur = nxt
+
+
+expand takes queue, queued
+    while queue
+        pos = roll queue
+        queued at pos = false
+        cell = grid at pos
+        set = cell at "set"
+        if not set
+            ops = cell at "ops"
+            if ops > 1
+                continue
+            
+            if not ops
+                give false
+
+            set = ops at 0
+            rock changes pos, cell
+            cell = cell - ""
+            cell at "set" = set
+            ops = ""
+            cut ops
+            cell at "ops" = ops
+            grid at pos = cell
+            loop = isloop taking pos
+            if loop and loop != need
+                give false
+
+
+        for d in 4
+            near = pos + dirs at d
+            conn = con at d
+            if conn / set
+                rmv = rmvyes at d
+            else
+                rmv = rmvno at d
+
+            if grid at near
+                neighbour = grid at near
+                if not neighbour at "set"
+                    ops = neighbour at "ops"
+                    cut rmv
+                    newops = ops - rmv
+                    if newops < ops
+                        rock changes near, neighbour
+                        neighbour = neighbour - ""
+                        neighbour at "ops" = newops
+                        grid at near = neighbour
+                        if not queued at near
+                            rock queue near
+                            queued at near = true
+
+
+
+
+
+
+    give true
+
+calculate takes grid
+    total = 0
+    scores = "J" * 13 + "L" * 11 + "7" * 7 + "F" * 5 + "-" * 3 + "|" * 2
+    for y in size
+        for x in size
+            posn = x * 1000 + y + 1
+            cell = grid at posn
+            char = cell at "set" or "."
+            total = total + scores / char * posn
+
+
+    say total
+
+
+solve takes queue, queued, pick, opts, checkpoint, initial
+    checkpoint = checkpoint or changes / 1
+    if expand taking queue, queued
+        if initial
+            calculate taking grid
+        
+        pick = false
+        few = 7
+        for posn in dots
+            cell = grid at posn
+            if not cell at "set"
+                options = cell at "ops"
+                if options < few
+                    few = options
+                    pick = posn
+                    opts = options
+                    break
+
+
+
+        if not pick
+            give true
+
+        for guess in opts
+            cell = grid at pick
+            rock changes pick, cell
+            cell = cell - ""
+            cut guess
+            cell at "ops" = guess
+            grid at pick = cell
+            nextqueue = ""
+            cut nextqueue
+            rock nextqueue pick
+            nextqueued = ""
+            cut nextqueued
+            if solve taking nextqueue, nextqueued, false, false, false, false give true
+            cell = pop changes
+            pos = pop changes
+            grid at pos = cell
+
+
+    while changes > checkpoint
+        cell = pop changes
+        pos = pop changes
+        grid at pos = cell
+
+    give false
+
+rock changes
+solve taking queue, queued, false, false, false, true
+calculate taking grid

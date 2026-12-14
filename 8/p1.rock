@@ -1,0 +1,27 @@
+listen to x
+cut x with " "
+seed = pop x
+listen to x
+cut x with " "
+start = pop x
+cast start with 10
+listen to x
+cut x with " "
+length = pop x
+cast length with 10
+
+until seed at start + length
+    grow n
+    idx = n-1
+    new = ""
+    for c in n
+        add = seed at idx
+        new = add + new
+        grow idx
+    
+    seed = seed + new
+
+for n in length
+    write seed at start - 1 + n
+
+say ""

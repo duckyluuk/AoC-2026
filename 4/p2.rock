@@ -1,0 +1,32 @@
+total = 0
+line = ""
+listen to part
+while part
+    line = line + part
+    listen to part
+
+len = line
+cut len
+len = len * 1
+step = 1
+for step in len
+    step = step + 1
+    for char and idx in line
+        if char != "?"
+            while idx < len
+                idx = idx + step
+                if line at idx != char and line at idx != "?"
+                    idx = idx - step
+                    break
+                
+            
+            if idx + step < len
+                break
+
+
+
+    if idx + step >= len
+        break
+
+
+say step

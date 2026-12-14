@@ -1,0 +1,81 @@
+buildgrid takes lines
+    grid = ""
+    cut grid
+    starts = grid - grid
+    goals = grid - grid
+    results = grid - grid
+    for line and y in lines
+        for char and x in line
+            pos = y * 100 + x
+            grid at pos = char / "#"
+            if char = "@"
+                rock starts pos
+            
+            if char = "S"
+                rock goals pos
+
+    
+
+    rock results grid, starts, goals
+    give results
+
+rock dirs -1, 1, -100, 100
+solve takes grid, start, goal
+    visited = ""
+    cut visited
+    queue = visited - visited
+    queue at start + "" = 0
+    while 1
+        lowest = 9999999999
+        current = null
+        for pos and cost of queue
+            if cost < lowest
+                lowest = cost
+                current = pos
+
+
+        destroy queue at current + ""
+        cast current with 10
+        if visited at current
+            continue
+
+        if current = goal
+            give lowest
+
+        visited at current = 1
+        for dir in dirs
+            next = current + dir
+            if grid at next or visited at next
+                continue
+            
+            newcost = lowest + 1
+            if not queue at next + "" or queue at next + "" > newcost
+                queue at next + "" = newcost
+
+
+
+
+total = 1
+listen to line
+while line
+    lines = ""
+    cut lines
+    while line
+        rock lines line
+        listen to line
+    
+    results = buildgrid taking lines
+    goals = pop results
+    starts = pop results
+    grid = pop results
+    sectiontotal = 0
+    for n in starts / 1
+        st = starts at n
+        gl = goals at n
+        result = solve taking grid, st, gl
+        sectiontotal = sectiontotal + result
+
+    total = total * sectiontotal
+    listen to line
+
+say total

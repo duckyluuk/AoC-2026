@@ -1,0 +1,122 @@
+acc = 2026
+listen to line
+while line
+    rock lines line
+    listen to line
+
+
+range = 2026
+rock range 2027
+rock ranges range
+while lines
+    grow n
+    say n
+    line = pop lines
+    cut line with " "
+    lft = line at 2
+    rgt = line at 4
+    if lft = "acc"
+        cast rgt with 10
+        newranges = ""
+        cut newranges
+        for rng in ranges
+            newl = rng at 0
+            newl = newl - rgt
+            newr = rng at 1
+            newr = newr - rgt
+            newrng = newl
+            rock newrng newr
+            rock newranges newrng
+        
+    
+    if rgt = "acc"
+        cast lft with 10
+        newranges = ""
+        cut newranges
+        for rng and idx in ranges
+            reverseidx = ranges / 1 - idx - 1
+            rng = ranges at reverseidx
+            newl = rng at 1
+            newl = lft - newl + 1
+            newr = rng at 0
+            newr = lft - newr + 1
+            newrng = newl
+            rock newrng newr
+            rock newranges newrng
+    
+
+    if line < 6
+        ranges = newranges
+        continue
+    
+    op = line at 7
+    comp = line at 8
+    cast comp with 10
+    lwr = ""
+    cut lwr
+    upr = ""
+    cut upr
+    for rng and idx in ranges
+        lo = rng at 0
+        hi = rng at 1
+        if op = "<" and lo < comp 
+            lo = comp
+        
+        if op = ">" and hi > comp + 1
+            hi = comp + 1
+        
+        if lo < hi
+            unchanged = lo
+            rock unchanged hi
+            if op = "<" 
+                rock upr unchanged
+
+            if op = ">" 
+                rock lwr unchanged
+
+
+        newrng = newranges at idx
+        newl = newrng at 0
+        newr = newrng at 1
+        if op = "<" and newr > comp 
+            newr = comp
+    
+        if op = ">" and newl < comp + 1
+            newl = comp + 1
+
+        if newl < newr
+            newrng = newl
+            rock newrng newr
+            if op = "<" 
+                rock lwr newrng
+
+            if op = ">"
+                rock upr newrng
+
+
+
+    if lwr and upr
+        last = pop lwr
+        first = roll upr
+        lastend = last at 1
+        firststart = first at 0
+        if lastend = firststart
+            laststart = last at 0
+            firstend = first at 1
+            joined = laststart
+            rock joined firstend
+            rock lwr joined
+        else
+            rock lwr last
+            rock lwr first
+
+
+    ranges = lwr + upr
+
+total = 0
+for rng in ranges
+    lo = rng at 0
+    hi = rng at 1
+    total = total + hi - lo
+
+say total

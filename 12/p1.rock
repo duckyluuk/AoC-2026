@@ -1,0 +1,162 @@
+size = 19
+
+listen to line
+while line
+    roomname = line at 6
+    listen to line
+    recursivegrid = ""
+    cut recursivegrid
+    mundanegrid = ""
+    cut mundanegrid
+    for y in size
+        listen to line
+        for char and x in line
+            pos = 100 * y + x
+            recursivegrid at pos = char
+
+    
+    listen to line
+    for y in size
+        listen to line
+        for char and x in line
+            pos = 100 * y + x
+            mundanegrid at pos = char
+
+
+    recursiverooms at roomname = recursivegrid
+    mundanerooms at roomname = mundanegrid
+    listen to line
+    listen to line
+    listen to line
+
+rock dirs 100, -100, 1, -1
+half = size - 1
+half = half / 2
+
+doortop = half
+doorbottom = size * 100 - 100 + half
+doorleft = half * 100
+doorright = half * 100 + size - 1
+
+rock doors doortop, doorbottom, doorleft, doorright
+
+opposites = ""
+cut opposites
+opposites at doortop = doorbottom
+opposites at doorbottom = doortop
+opposites at doorleft = doorright
+opposites at doorright = doorleft
+
+move = ""
+cut move
+move at doortop = -100
+move at doorbottom = 100
+move at doorleft = -1
+move at doorright = 1
+
+solvemundane takes grid, start, goal
+    visited = ""
+    cut visited
+    queue = visited - visited
+    rock queue start, 1
+    while queue
+        current = roll queue
+        cost = roll queue
+        if visited at current
+            continue
+
+        if current = goal
+            give cost
+
+        visited at current = 1
+        for dir in dirs
+            next = current + dir
+            if grid at next != "." or visited at next
+                continue
+            
+            newcost = cost + 1
+            rock queue next, newcost
+
+
+    give null
+
+solverecursive takes grid, costs, start, goal, room, paths
+    visited = ""
+    cut visited
+    queue = visited - visited
+    rock queue start, 0, start
+    while queue
+        current = roll queue
+        cost = roll queue
+        prevdir = roll queue
+        if visited at current
+            continue
+
+        room = grid at current
+        paths = costs at room
+        if current = goal
+            endcost = paths at prevdir + "," + goal
+            give cost + endcost
+
+        visited at current = 1
+        for door in doors
+            if door = prevdir
+                continue
+
+            extracost = paths at prevdir + "," + door
+            if extracost
+                next = current + move at door
+                if grid at next is mysterious or visited at next
+                    continue
+
+                newcost = cost + extracost
+                newprev = opposites at door
+                rock queue next, newcost, newprev
+
+
+
+
+dists = ""
+cut dists
+for room and grid of mundanerooms
+    paths = ""
+    cut paths
+    for start in doors
+        for goal in doors
+            if start < goal
+                dist = solvemundane taking grid, start, goal
+                if dist
+                    paths at start + "," + goal = dist
+                    paths at goal + "," + start = dist
+            
+        
+    
+    
+    dists at room = paths
+
+for n in 8
+    newdists = ""
+    cut newdists
+    for room and grid of recursiverooms
+        paths = ""
+        cut paths
+        for start in doors
+            for goal in doors
+                if start < goal
+                    dist = solverecursive taking grid, dists, start, goal, null, null
+                    if dist
+                        paths at start + "," + goal = dist
+                        paths at goal + "," + start = dist
+                
+            
+        
+        
+        newdists at room = paths
+
+    dists = newdists
+
+
+
+grid = recursiverooms at "T"
+result = solverecursive taking grid, dists, doors at 2, doors at 3, null, null
+say result - 1

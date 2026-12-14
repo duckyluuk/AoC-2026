@@ -1,0 +1,90 @@
+listen to line
+rock points
+while line
+    cut line with "-"
+    lft = line at 0
+    rgt = line at 1
+    cut rgt with ","
+    for item in rgt
+        tmp = points at lft
+        rock tmp
+        tmp at item = 1
+        points at lft = tmp
+        tmp = points at item
+        rock tmp
+        tmp at lft = 1
+        points at item = tmp
+
+    listen to line
+
+for point and neighbours of points
+    neighcount = neighbours / ":"
+    if neighcount = 2
+        break
+
+
+while true
+    if not grid
+        rowstart = point
+    else 
+        prevneighs = points at rowstart
+        for item of prevneighs
+            compare = points at item
+            if compare / ":" < 4 and not visited at item
+                rowstart = item
+                break
+
+
+
+    visited at rowstart = 1
+    neighbours = points at rowstart
+    isEdge = neighbours / ":" = 2
+    prevrow = row
+    row = ""
+    cut row
+    prev = rowstart
+    rock row rowstart
+    idx = 0
+    while true
+        grow idx
+        neighbours = points at prev
+        for item of neighbours
+            if visited at item
+                continue
+
+            if not prevrow
+                itemneighs = points at item
+                if itemneighs / ":" < 4
+                    break
+
+
+            above = prevrow at idx
+            aboveneighs = points at above
+            if aboveneighs at item
+                break
+            
+        
+        rock row item
+        visited at item = 1
+        prev = item
+        itemneighs = points at item
+        neighcount = itemneighs / ":"
+        if neighcount = 2 and isEdge
+            break
+        
+        if neighcount = 3 and not isEdge
+            break
+
+
+    rock grid row
+    if grid > 1 and isEdge
+        break
+
+
+half = grid / 2
+turn down half
+midrow = grid at half
+midcol = midrow / 2
+turn down midcol
+mid = midrow at midcol
+say mid

@@ -1,0 +1,195 @@
+buildgrid takes lines
+    grid = ""
+    cut grid
+    starts = grid - grid
+    goals = grid - grid
+    results = grid - grid
+    for line and y in lines
+        for char and x in line
+            pos = y * 100 + x
+            grid at pos = char / "#"
+            if char = "@"
+                rock starts pos
+            
+            if char = "S"
+                rock goals pos
+
+    
+
+    rock results grid, starts, goals
+    give results
+
+rock dirs -1, 1, -100, 100
+calcdists takes grid, start, goal, distances
+    visited = ""
+    cut visited
+    queue = visited - visited
+    queue at start + "" = 0
+    while queue
+        lowest = 9999999999
+        current = null
+        for pos and cost of queue
+            if cost < lowest
+                lowest = cost
+                current = pos
+
+
+        destroy queue at current + ""
+        cast current with 10
+        distances at current = lowest
+        if visited at current
+            continue
+
+        visited at current = 1
+        for dir in dirs
+            next = current + dir
+            if grid at next or visited at next
+                continue
+            
+            newcost = lowest + 1
+            if not queue at next + "" or queue at next + "" > newcost
+                queue at next + "" = newcost
+
+
+    
+    give distances
+
+
+rock priosq
+rock costsq
+rock statesq
+pqpush takes priority, cost, state
+    idx = priosq / 1
+    rock priosq priority
+    rock costsq cost
+    rock statesq state
+    while idx > 0
+        prev = idx - 1
+        prev = prev / 2
+        turn down prev
+        if priosq at prev <= priority
+            break
+
+        priosq at idx = priosq at prev
+        costsq at idx = costsq at prev
+        statesq at idx = statesq at prev
+        idx = prev
+
+    priosq at idx = priority
+    costsq at idx = cost
+    statesq at idx = state
+
+
+pqpop takes idx
+    root = statesq at idx
+    lastprio = pop priosq
+    lastcost = pop costsq
+    laststate = pop statesq
+    count = priosq / 1
+    if count = 0
+        give root
+
+    next = 2 * idx + 1
+    while next < count
+        alt = next + 1
+        if alt < count
+            if priosq at alt < priosq at next
+                next = alt
+
+
+        if priosq at next >= lastprio
+            break
+
+        priosq at idx = priosq at next
+        costsq at idx = costsq at next
+        statesq at idx = statesq at next
+        idx = next
+        next = 2 * idx + 1
+
+    priosq at idx = lastprio
+    costsq at idx = lastcost
+    statesq at idx = laststate
+    give root
+
+
+solve takes grid, distances, start, goal
+    visited = ""
+    cut visited
+    queue = visited - visited
+    startkey = ""+start
+    queue at startkey = 0
+    pqpush taking 0, 0, start
+    while 1
+        cost = costsq at 0
+        current = pqpop taking 0
+        curkey = ""+current
+        if visited at curkey or cost != queue at curkey
+            continue
+
+        destroy queue at curkey
+        if current = goal
+            give cost
+
+        visited at curkey = 1
+        for dir in dirs
+            next = current - current
+            for val in current
+                new = val + dir
+                if grid at new
+                    new = val
+                
+                rock next new
+
+            nextkey = ""+next
+            if next = current or visited at nextkey
+                continue
+            
+            newcost = cost + 1
+            if not queue at nextkey or queue at nextkey > newcost
+                queue at nextkey = newcost
+                heuristic = 0
+                for val in next
+                    distance = distances at val
+                    if distance > heuristic
+                        heuristic = distance
+
+
+                priority = newcost + heuristic
+                pqpush taking priority, newcost, next
+
+
+
+
+indvtotal = 1
+combtotal = 1
+listen to line
+while line
+    lines = ""
+    cut lines
+    while line
+        rock lines line
+        listen to line
+    
+    results = buildgrid taking lines
+    goals = pop results
+    starts = pop results
+    grid = pop results
+    distances = ""
+    cut distances
+    sectiontotal = 0
+    for n in starts / 1
+        st = starts at n
+        gl = goals at n
+        distances = calcdists taking grid, gl, st, distances
+        sectiontotal = sectiontotal + distances at st
+    
+    indvtotal = indvtotal * sectiontotal
+    priosq = ""
+    cut priosq
+    costsq = priosq - priosq
+    statesq = priosq - priosq
+    combtotal = combtotal * solve taking grid, distances, starts, goals
+    listen to line
+
+say indvtotal
+say combtotal

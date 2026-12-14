@@ -1,0 +1,22 @@
+path = "roygbv" * 9999
+listen to steps
+position = 0
+for step in steps
+position = position + 1
+until path at position = step
+position = position + 1
+
+
+say position
+
+position = 0
+distance = 6
+for color in "rvbgyo"
+if steps / color
+position = position + distance + steps / color * 6 - 6
+distance = 5
+else
+distance = distance - 1
+
+
+say position

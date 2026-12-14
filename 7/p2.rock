@@ -1,0 +1,85 @@
+addpos takes terms, pos
+    cut pos with ","
+    x = pos at 0
+    y = pos at 1
+    cast x with 10
+    cast y with 10
+    terms at "_x" = x
+    terms at "_y" = y
+    return terms
+
+rock equations
+listen to instruction
+while instruction
+    cut instruction with " "
+    loc = roll instruction
+    roll instruction
+    terms = ""
+    cut terms
+    if instruction at 0 = "at"
+        terms at loc = 1
+        pos = instruction at 1
+        terms = addpos taking terms, pos
+        rock equations terms
+    
+    if instruction at 1 = "from"
+        from_loc = instruction at 2
+        terms at loc = 1
+        terms at from_loc = -1
+        dif = instruction at 0
+        terms = addpos taking terms, dif
+        rock equations terms
+    
+    if instruction at 0 = "between"
+        lft = instruction at 1
+        rgt = instruction at 3
+        terms at loc = 2
+        terms at lft = -1
+        terms at rgt = -1
+        terms = addpos taking terms, "0,0"
+        rock equations terms
+    
+    listen to instruction
+
+substitute takes orig, new, loc
+    factor = orig at loc
+    factor = factor / new at loc
+    for key and num of new
+        prev = orig at key or 0
+        prev = prev - factor * new at key
+        orig at key = prev
+        if prev = 0
+            destroy orig at key
+
+    
+    destroy orig at loc
+    return orig
+
+rock rules
+for equation in equations
+    for loc and eq of rules
+        if equation at loc
+            equation = substitute taking equation, eq, loc
+    
+    
+    keys = ""
+    cut keys
+    for key of equation
+        if key != "_x" and key != "_y" and key != "X"
+            rock keys key
+
+    
+    if not keys
+        if equation at "X"
+            break
+        else
+            continue
+
+
+    next = keys at 0
+    rules at next = equation
+
+factor = equation at "X"
+x = equation at "_x"
+y = equation at "_y"
+say x / factor + "," + y / factor

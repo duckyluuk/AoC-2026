@@ -1,0 +1,38 @@
+listen to x
+cut x with " "
+seed = pop x
+listen to x
+cut x with " "
+start = pop x
+cast start with 10
+start = start + 100000000000000
+listen to x
+cut x with " "
+passlength = pop x
+cast passlength with 10
+
+seedlen = seed
+cut seedlen
+seedlen = seedlen / 1
+totallen = seedlen
+rock lens totallen
+
+n = 1
+while totallen < start + passlength
+    totallen = totallen + n
+    rock lens totallen
+    n = n + 1
+
+for n in passlength
+    pos = start + n
+    while pos > seedlen
+        for len and idx in lens
+            if pos <= len
+                break
+        
+
+        pos = len + idx - pos
+    
+    write seed at pos - 1
+
+say ""

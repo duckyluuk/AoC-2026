@@ -1,0 +1,45 @@
+acc = 2026
+listen to line
+while line
+    cut line with " "
+    if line at 5 = "if"
+        comp = line at 8
+        cast comp with 10
+        op = line at 7
+        if op = "<"
+            if not acc < comp
+                listen to line
+                continue
+        
+
+        if op = ">"
+            if not acc > comp
+                listen to line
+                continue
+        
+
+    
+    lft = line at 2
+    op = line at 3
+    rgt = line at 4
+    if lft = "acc"
+        cast rgt with 10
+        if op = "+"
+            acc = acc + rgt
+
+        if op = "-"
+            acc = acc - rgt
+
+    
+    if rgt = "acc"
+        cast lft with 10
+        if op = "+"
+            acc = lft + acc
+
+        if op = "-"
+            acc = lft - acc
+    
+
+    listen to line
+
+say acc

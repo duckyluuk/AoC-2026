@@ -1,0 +1,85 @@
+addpos takes terms, pos
+    cut pos with ","
+    x = pos at 0
+    y = pos at 1
+    cast x with 10
+    cast y with 10
+    terms at "_x" = x
+    terms at "_y" = y
+    return terms
+
+listen to instruction
+while instruction
+    cut instruction with " "
+    loc = roll instruction
+    roll instruction
+    terms = ""
+    cut terms
+    if instruction at 0 = "at"
+        terms at loc = 1
+        pos = instruction at 1
+    
+    if instruction at 1 = "from"
+        from_loc = instruction at 2
+        terms at loc = 1
+        terms at from_loc = -1
+        pos = instruction at 0
+    
+    if instruction at 0 = "between"
+        lft = instruction at 1
+        rgt = instruction at 3
+        terms at loc = 2
+        terms at lft = -1
+        terms at rgt = -1
+        pos = "0,0"
+    
+    terms = addpos taking terms, pos
+    rock equations terms
+    listen to instruction
+
+substitute takes orig, new, key
+    factor = orig at key
+    factor = factor / new at key
+    for key and num of new
+        prev = orig at key or 0
+        prev = prev - factor * new at key
+        orig at key = prev
+        if prev = 0
+            destroy orig at key
+
+    
+    destroy orig at key
+    return orig
+
+solve takes target, equations, rules
+    rock rules
+    for equation in equations
+        for loc and eq of rules
+            if equation at loc
+                equation = substitute taking equation, eq, loc
+        
+        
+        next = null
+        for key of equation
+            if key != "_x" and key != "_y" and key != target
+                next = key
+                break
+
+        
+        if not next
+            if equation at target
+                give equation
+            else
+                continue
+
+
+        rules at next = equation
+
+
+rock goals "SHOVEL", "X"
+for goal in goals
+    res = solve taking goal, equations, null
+    factor = res at goal
+    x = res at "_x"
+    y = res at "_y"
+    say x / factor + "," + y / factor

@@ -1,0 +1,27 @@
+rock lines
+listen to line
+while line
+    rock lines line
+    listen to line
+
+size = lines / 1
+total = 0
+
+for row and y in lines
+    for cell and x in row
+        if cell = "#"
+            nx = x + 1
+            ny = y + 1
+            while ny < size and nx < size
+                newrow = lines at ny
+                if newrow at nx = "#" and row at nx = "#" and newrow at x = "#"
+                    total = total + 1
+                
+                nx = nx + 1
+                ny = ny + 1
+
+
+
+
+
+say total

@@ -1,0 +1,25 @@
+listen to val
+while val
+    if not counts at val counts at val = 0
+    counts at val's+1
+    listen to val
+
+max = 0
+min = 999
+for num and count of counts
+    cast num with 10
+    if count >= max
+        highest3 = highest2
+        highest2 = highest1
+        highest1 = num
+        max = count
+
+    if count <= min
+        lowest3 = lowest2
+        lowest2 = lowest1
+        lowest1 = num
+        min = count
+
+
+say highest1 * highest2 * highest3
+say lowest1 * lowest2 * lowest3
